@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bhavishya | Developer Portfolio</title>
+<meta name="description" content="Bhavishya, Computer Science diploma student in Hyderabad. Web, Python and machine learning projects.">
+<style>
+:root{--bg:#0b0d17;--card:#141828;--line:#272d47;--text:#eef0fa;--dim:#a2a9c6;--a:#7cf5c4;--b:#8f8cff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:#0b0d17e6;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:12px;padding-bottom:12px}
+nav b{font-family:ui-monospace,monospace;color:var(--a)}
+nav div{display:flex;gap:16px;font-size:14px;color:var(--dim)}
+nav a:hover{color:var(--a)}
+section{padding:72px 0;scroll-margin-top:60px}
+h1{font-size:clamp(2.6rem,9vw,5.2rem);line-height:1.05;letter-spacing:-.03em}
+.grad{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:1.9rem;margin-bottom:24px}
+h3{font-size:1.15rem;margin-bottom:6px}
+p{color:var(--dim)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;min-height:80vh}
+.role{font:600 1.1rem ui-monospace,monospace;color:var(--a);min-height:1.8em;margin:16px 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:10px 18px;font:600 14px system-ui;background:var(--card);color:var(--text);cursor:pointer}
+.btn:hover{border-color:var(--a)}
+.btn.main{background:var(--a);color:#08120e;border-color:var(--a)}
+.btn.off{opacity:.5;cursor:default}
+.box,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+.term{font:13.5px/1.7 ui-monospace,monospace}
+#out{height:240px;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.term form{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:10px;color:var(--a)}
+input,select{background:#0b0d17;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:15px ui-monospace,monospace;min-width:0}
+.term input{flex:1;border:0;padding:0;background:transparent;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--b)}
+.card.big{grid-column:1/-1;background:linear-gradient(135deg,#1b2040,#122a2a)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--a)}
+.card .btns{margin-top:auto;padding-top:16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters .active{border-color:var(--a);color:var(--a)}
+.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.lab div{border:1px solid var(--line);border-radius:10px;padding:12px;font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+.lab small{display:block;color:var(--dim)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row input{flex:1 1 180px}
+.time{border-left:2px solid var(--b);padding-left:22px;display:grid;gap:24px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--dim);font-size:14px;text-align:center}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}section{padding:48px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,var(--a),var(--b));z-index:9}
+.grad{background-image:linear-gradient(90deg,var(--a),var(--b),#ff8fcf,var(--a));background-size:300% 100%;animation:flow 8s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.hero .term{box-shadow:0 0 60px #8f8cff33;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.card{background-image:radial-gradient(260px circle at var(--x,-999px) var(--y,-999px),#8f8cff26,transparent)}
+.card.big{background-image:radial-gradient(360px circle at var(--x,-999px) var(--y,-999px),#7cf5c426,transparent),linear-gradient(135deg,#1b2040,#122a2a)}
+.reveal{opacity:0;translate:0 30px;transition:opacity .6s,translate .6s,transform .2s}
+.reveal.in{opacity:1;translate:0 0}
+#board{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#board button{aspect-ratio:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--text);font:700 1.3rem ui-monospace,monospace;cursor:pointer}
+#board button.hit{background:var(--a);color:#08120e}
+.pick.active{border-color:var(--a);color:var(--a)}
+@media(prefers-reduced-motion:reduce){.grad,.hero .term{animation:none}.reveal{opacity:1;translate:0 0}}
+#theme{width:20px;height:20px;border-radius:50%;border:0;cursor:pointer;background:conic-gradient(var(--a),var(--b),#ff8fcf,var(--a));animation:spin 4s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+#globe{position:relative;height:360px;touch-action:none;cursor:grab;user-select:none}
+#globe::before{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--a),var(--b) 50%,transparent 72%);opacity:.28;filter:blur(14px);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{scale:1.15}}
+#globe button{position:absolute;left:50%;top:50%;background:var(--card);color:var(--text);border:1px solid var(--b);border-radius:99px;padding:6px 14px;font:600 13px ui-monospace,monospace;cursor:pointer;white-space:nowrap}
+#globe button:hover{background:var(--a);color:#08120e}
+.hint,#fact{text-align:center;font-size:13px}
+#fact{color:var(--a);min-height:3.4em;font-size:15px}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;font:700 1.3rem ui-monospace,monospace;white-space:nowrap;color:var(--dim)}
+.marquee div{display:inline-block;animation:slide 22s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.btn{transition:translate .15s,box-shadow .2s}
+.btn:hover{box-shadow:0 0 22px color-mix(in srgb,var(--a) 40%,transparent)}
+.card{position:relative}
+.reveal{transition:opacity .6s,translate .6s,transform .15s,border-color .2s}
+.spark{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:20}
+@media(max-width:800px){#globe{height:300px}}
+@media(prefers-reduced-motion:reduce){#theme,#globe::before,.marquee div{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas><div id="bar"></div>
+<nav><div class="wrap" style="display:flex;color:inherit">
+<b>&lt;bhavishya/&gt;</b>
+<div><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a><button id="theme" title="Change colours" aria-label="Change colours"></button></div>
+</div></nav>
+
+<main class="wrap">
+<section class="hero">
+  <div>
+    <p>Hello, I'm</p>
+    <h1 class="grad">Bhavishya</h1>
+    <div class="role" id="role">Web Developer</div>
+    <p>Computer Science diploma student at Government Polytechnic, Hyderabad. I like new problems, and I learn by building things that run.</p>
+    <div class="btns">
+      <a class="btn main" href="#projects">See my work</a>
+      <a class="btn" href="mailto:kumbhambhavishyagoud@gmail.com">Email me</a>
+      <a class="btn" href="tel:+919346117286">Call me</a>
+      <a class="btn" data-social="github">GitHub</a>
+      <a class="btn" data-social="linkedin">LinkedIn</a>
+    </div>
+  </div>
+  <div>
+    <div id="globe" aria-label="Rotating globe of skills. Drag to spin."></div>
+    <p class="hint">Drag to spin · tap a skill</p>
+    <p id="fact" aria-live="polite"></p>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div></div></div>
+
+<section id="about">
+  <h2>About and skills</h2>
+  <div class="grid">
+    <div class="card"><h3>Languages and web</h3><div class="tags"><span>Python</span><span>JavaScript</span><span>PHP</span><span>Node.js</span><span>Web development</span></div></div>
+    <div class="card"><h3>Data and tools</h3><div class="tags"><span>MySQL</span><span>DBMS</span><span>Tkinter</span></div></div>
+    <div class="card"><h3>Beyond code</h3><div class="tags"><span>Communication</span><span>Content writing</span><span>Drawing</span><span>Design</span><span>Reading</span></div></div>
+  </div>
+  <h2 style="margin-top:48px">Education</h2>
+  <div class="time">
+    <div><h3>Diploma, Computer Science &amp; Engineering</h3><p>Government Polytechnic, Hyderabad · 2024 – 2027</p></div>
+    <div><h3>Secondary School (Class X), Telangana</h3><p>Siddhartha Model High School · 2023</p></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="filters">
+    <button class="btn active" data-f="all">All</button>
+    <button class="btn" data-f="web">Web</button>
+    <button class="btn" data-f="tool">Tools</button>
+  </div>
+  <div class="grid">
+    <article class="card big" data-c="web">
+      <h3>Heart Disease Detection using Machine Learning</h3>
+      <p>A web app that screens for heart disease risk from 13 clinical features, and explains each parameter with healthy reference values. Includes detection, hospital and login pages. An educational project, not a medical diagnosis.</p>
+      <div class="tags"><span>Machine Learning</span><span>Web app</span><span>Health tech</span></div>
+      <div class="btns"><a class="btn main" href="https://project-heart-3.onrender.com/" target="_blank" rel="noopener">Live demo ↗</a><a class="btn" href="https://github.com/kumbhambhavishyagoud-wq/Project_Heart" target="_blank" rel="noopener">Code ↗</a></div>
+    </article>
+    <article class="card" data-c="web">
+      <h3>Featured Web Project</h3><p>Another project of mine, live online. Open it to explore.</p>
+      <div class="btns"><a class="btn" href="https://site-640b245576804cccbf7b13310859e392.freebuff.page/" target="_blank" rel="noopener">Live demo ↗</a></div>
+    </article>
+    <article class="card" data-c="web">
+      <h3>Login and Registration System</h3><p>Lets users register and log in, backed by a database.</p>
+      <div class="tags"><span>PHP</span><span>MySQL</span><span>Feb 2026</span></div>
+    </article>
+    <article class="card" data-c="web">
+      <h3>CRUD Operations UI</h3><p>An interface for creating, reading, updating and deleting records.</p>
+      <div class="tags"><span>CRUD</span><span>UI</span></div>
+    </article>
+    <article class="card" data-c="tool">
+      <h3>GitHub URL Evaluator</h3><p>A mini tool that evaluates GitHub URLs.</p>
+      <div class="tags"><span>GitHub</span><span>Utility</span></div>
+    </article>
+    <article class="card" data-c="tool">
+      <h3>To-Do List</h3><p>A simple way to add and keep track of daily tasks.</p>
+      <div class="tags"><span>Productivity</span></div>
+    </article>
+    <article class="card" data-c="tool">
+      <h3>Calculator</h3><p>Everyday arithmetic in a clean interface.</p>
+      <div class="tags"><span>Utility</span></div>
+    </article>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Let's build something</h2>
+  <p>Open to hackathon teams, internships and collaborations.</p>
+  <div class="btns">
+    <a class="btn main" href="mailto:kumbhambhavishyagoud@gmail.com">kumbhambhavishyagoud@gmail.com</a>
+    <a class="btn" href="tel:+919346117286">+91 93461 17286</a>
+    <a class="btn" data-social="github">GitHub</a>
+    <a class="btn" data-social="linkedin">LinkedIn</a>
+  </div>
+  <p style="margin-top:14px">Vanasthalipuram, Hyderabad</p>
+</section>
+</main>
+<footer>© 2026 Bhavishya</footer>
+
+<script>
+// ===== PASTE YOUR PROFILE LINKS BETWEEN THE QUOTES =====
+const LINKS = { github: "https://github.com/kumbhambhavishyagoud-wq", linkedin: "https://www.linkedin.com/in/bhavishya-goud-55a42b412/" };
+
+const $ = s => document.querySelector(s);
+document.querySelectorAll('[data-social]').forEach(a => {
+  const url = LINKS[a.dataset.social];
+  if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+  else { a.classList.add('off'); a.title = 'Link coming soon'; }
+});
+
+const roles = ['Web Developer','Python Programmer','Problem Solver','Hackathon Enthusiast'];
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let i = 0;
+  setInterval(() => { i = (i + 1) % roles.length; $('#role').textContent = roles[i]; }, 2200);
+}
+
+document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('active', x === b));
+  document.querySelectorAll('[data-c]').forEach(c => c.hidden = b.dataset.f !== 'all' && c.dataset.c !== b.dataset.f);
+}));
+
+// Animated constellation background
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv = $('#bg'), cx = cv.getContext('2d');
+let dots = [], mouse = { x: -999, y: -999 };
+function size() {
+  cv.width = innerWidth; cv.height = innerHeight;
+  dots = Array.from({ length: Math.min(80, innerWidth / 14 | 0) }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, dx: Math.random() * .4 - .2, dy: Math.random() * .4 - .2 }));
+}
+function draw() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  dots.forEach((d, i) => {
+    d.x = (d.x + d.dx + cv.width) % cv.width; d.y = (d.y + d.dy + cv.height) % cv.height;
+    cx.fillStyle = '#7cf5c477'; cx.fillRect(d.x, d.y, 2, 2);
+    [...dots.slice(i + 1), mouse].forEach(e => {
+      const l = Math.hypot(d.x - e.x, d.y - e.y);
+      if (l < 120) { cx.strokeStyle = `rgba(143,140,255,${(1 - l / 120) * .35})`; cx.beginPath(); cx.moveTo(d.x, d.y); cx.lineTo(e.x, e.y); cx.stroke(); }
+    });
+  });
+  if (!still) requestAnimationFrame(draw);
+}
+size(); draw();
+addEventListener('resize', () => { size(); if (still) draw(); });
+addEventListener('pointermove', e => mouse = { x: e.clientX, y: e.clientY });
+addEventListener('scroll', () => $('#bar').style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight) || 0})`);
+
+document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--x', e.clientX - r.left + 'px'); c.style.setProperty('--y', e.clientY - r.top + 'px');
+}));
+const seen = new IntersectionObserver(list => list.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); seen.unobserve(x.target); } }));
+document.querySelectorAll('.card, section h2').forEach(el => { el.classList.add('reveal'); seen.observe(el); });
+
+// Marquee
+$('.marquee div').textContent = 'PYTHON ✦ JAVASCRIPT ✦ PHP ✦ NODE.JS ✦ MYSQL ✦ MACHINE LEARNING ✦ '.repeat(4);
+
+// 3D skill globe
+const skills = {
+  'Python': 'Python is one of my programming languages.',
+  'JavaScript': 'JavaScript brings my web pages to life.',
+  'PHP': 'I used PHP for a login and registration system.',
+  'MySQL': 'MySQL stores the data behind my login system.',
+  'Node.js': 'Node.js is part of my web toolkit.',
+  'Tkinter': 'Tkinter: desktop interfaces in Python.',
+  'DBMS': 'Database management is one of my core skills.',
+  'ML': 'See my Heart Disease Detection project below.',
+  'Web Dev': 'Building for the web is what I enjoy.',
+  'Design': 'I also like drawing and designing.'
+};
+const globe = $('#globe'), names = Object.keys(skills);
+let rx = -.3, ry = 0, vx = .001, vy = .005, held = null;
+const tags = names.map((n, i) => {
+  const el = document.createElement('button');
+  el.textContent = n;
+  el.onclick = () => $('#fact').textContent = skills[n];
+  globe.append(el);
+  const y = 1 - 2 * (i + .5) / names.length, r = Math.sqrt(1 - y * y), t = i * 2.39996;
+  return { el, x: r * Math.cos(t), y, z: r * Math.sin(t) };
+});
+function spinGlobe() {
+  if (!held && !still && !globe.matches(':hover')) { rx += vx; ry += vy; }
+  const R = Math.min(globe.clientWidth * .36, 145);
+  tags.forEach(t => {
+    const x = t.x * Math.cos(ry) + t.z * Math.sin(ry), z0 = t.z * Math.cos(ry) - t.x * Math.sin(ry);
+    const y = t.y * Math.cos(rx) - z0 * Math.sin(rx), z = t.y * Math.sin(rx) + z0 * Math.cos(rx);
+    t.el.style.transform = `translate(-50%,-50%) translate(${x * R}px,${y * R}px) scale(${.8 + (z + 1) * .17})`;
+    t.el.style.opacity = .4 + (z + 1) * .3;
+    t.el.style.zIndex = Math.round((z + 1) * 50);
+  });
+  requestAnimationFrame(spinGlobe);
+}
+globe.addEventListener('pointerdown', e => held = { x: e.clientX, y: e.clientY });
+addEventListener('pointermove', e => {
+  if (!held) return;
+  ry += (e.clientX - held.x) * .008; rx -= (e.clientY - held.y) * .008;
+  held = { x: e.clientX, y: e.clientY };
+});
+['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => held = null));
+spinGlobe();
+
+// Colour switcher
+const palettes = [['#7cf5c4','#8f8cff'], ['#ffb86b','#ff6b9d'], ['#6be4ff','#b57cff'], ['#d4ff5c','#3ee6a8']];
+let pal = 0;
+$('#theme').onclick = () => {
+  pal = (pal + 1) % palettes.length;
+  ['--a','--b'].forEach((v, i) => document.documentElement.style.setProperty(v, palettes[pal][i]));
+};
+
+// Click sparks, 3D card tilt, magnetic buttons
+addEventListener('click', e => {
+  if (still || !e.clientX) return;
+  for (let i = 0; i < 14; i++) {
+    const d = document.createElement('i'), a = i / 14 * Math.PI * 2, l = 40 + Math.random() * 40;
+    d.className = 'spark';
+    d.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;background:var(${i % 2 ? '--a' : '--b'})`;
+    document.body.append(d);
+    d.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${Math.cos(a) * l}px,${Math.sin(a) * l}px) rotate(180deg) scale(0)`, opacity: 0 }], { duration: 650, easing: 'ease-out' }).onfinish = () => d.remove();
+  }
+});
+if (!still && matchMedia('(hover: hover)').matches) {
+  const follow = (sel, move) => document.querySelectorAll(sel).forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      move(el, (e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5);
+    });
+    el.addEventListener('pointerleave', () => el.style.transform = el.style.translate = '');
+  });
+  follow('.card', (el, x, y) => el.style.transform = `perspective(900px) rotateX(${-y * 7}deg) rotateY(${x * 7}deg)`);
+  follow('.btn', (el, x, y) => el.style.translate = `${x * 8}px ${y * 8}px`);
+}
+</script>
+</body>
+</html>
